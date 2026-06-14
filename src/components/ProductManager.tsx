@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { X, Plus, Edit2, Trash2, Package, AlertCircle, CheckCircle } from 'lucide-react';
-import { useAppStore } from '@/store/useAppStore';
+import { useAppStore, isPresetProduct } from '@/store/useAppStore';
 import type { Product } from '@/types';
 
 interface Props {
@@ -50,11 +50,13 @@ export default function ProductManager({ isOpen, onClose }: Props) {
 
   const [errors, setErrors] = useState<FormErrors>({});
 
+  const isEditingPreset = isEditing && editingProduct && isPresetProduct(editingProduct);
+
   const filteredProducts = useMemo(() => {
     if (activeTab === 'preset') {
-      return products.filter((p) => p.isPreset);
+      return products.filter((p) => isPresetProduct(p));
     }
-    return products.filter((p) => !p.isPreset);
+    return products.filter((p) => !isPresetProduct(p));
   }, [products, activeTab]);
 
   const resetForm = () => {
@@ -113,7 +115,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
     if (!validateForm()) return;
 
     if (isEditing && editingProduct) {
-      const updates: Partial<Product> = editingProduct.isPreset
+      const updates: Partial<Product> = isEditingPreset
         ? { price: formData.price, stock: formData.stock }
         : { ...formData };
       updateProduct(editingProduct.id, updates);
@@ -146,7 +148,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
   };
 
   const handleDelete = (product: Product) => {
-    if (product.isPreset) {
+    if (isPresetProduct(product)) {
       alert('预设商品不能删除');
       return;
     }
@@ -211,7 +213,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
-                  预设商品 ({products.filter((p) => p.isPreset).length})
+                  预设商品 ({products.filter((p) => isPresetProduct(p)).length})
                 </button>
                 <button
                   onClick={() => {
@@ -224,7 +226,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
-                  自有商品 ({products.filter((p) => !p.isPreset).length})
+                  自有商品 ({products.filter((p) => !isPresetProduct(p)).length})
                 </button>
               </div>
               <button
@@ -265,7 +267,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                               <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">
                                 {product.category}
                               </span>
-                              {product.isPreset && (
+                              {isPresetProduct(product) && (
                                 <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
                                   预设
                                 </span>
@@ -283,7 +285,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
-                          {!product.isPreset && (
+                          {!isPresetProduct(product) && (
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -314,7 +316,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                 {isEditing ? (
                   <>
                     <Edit2 className="w-4 h-4 text-blue-500" />
-                    {editingProduct?.isPreset ? '编辑预设商品' : '编辑自有商品'}
+                    {isEditingPreset ? '编辑预设商品' : '编辑自有商品'}
                   </>
                 ) : (
                   <>
@@ -324,7 +326,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                 )}
               </h3>
 
-              {isEditing && editingProduct?.isPreset && (
+              {isEditingPreset && (
                 <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
                   <div>
@@ -344,17 +346,17 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                   <div className="relative">
                     <button
                       type="button"
-                      onClick={() => !editingProduct?.isPreset && setShowEmojiPicker(!showEmojiPicker)}
-                      disabled={editingProduct?.isPreset}
+                      onClick={() => !isEditingPreset && setShowEmojiPicker(!showEmojiPicker)}
+                      disabled={isEditingPreset}
                       className={`w-16 h-16 rounded-xl border-2 flex items-center justify-center text-3xl transition-all ${
-                        editingProduct?.isPreset
+                        isEditingPreset
                           ? 'border-gray-200 bg-gray-50 cursor-not-allowed'
                           : 'border-gray-200 hover:border-orange-400 hover:bg-orange-50'
                       } ${errors.emoji ? 'border-red-400 bg-red-50' : ''}`}
                     >
                       {formData.emoji}
                     </button>
-                    {showEmojiPicker && !editingProduct?.isPreset && (
+                    {showEmojiPicker && !isEditingPreset && (
                       <div className="absolute top-full left-0 mt-2 p-3 bg-white rounded-xl border border-gray-200 shadow-xl z-10 grid grid-cols-10 gap-1 w-[320px]">
                         {emojiOptions.map((emoji) => (
                           <button
@@ -388,11 +390,11 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                     type="text"
                     value={formData.name}
                     onChange={(e) => handleInputChange('name', e.target.value)}
-                    disabled={editingProduct?.isPreset}
+                    disabled={isEditingPreset}
                     placeholder="请输入商品名称"
                     maxLength={20}
                     className={`w-full px-4 py-2.5 rounded-lg border text-sm transition-all ${
-                      editingProduct?.isPreset
+                      isEditingPreset
                         ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed'
                         : 'border-gray-200 focus:ring-2 focus:ring-orange-400 focus:border-transparent'
                     } ${errors.name ? 'border-red-400 bg-red-50' : ''}`}
@@ -414,10 +416,10 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                       <button
                         key={cat}
                         type="button"
-                        onClick={() => !editingProduct?.isPreset && handleInputChange('category', cat)}
-                        disabled={editingProduct?.isPreset}
+                        onClick={() => !isEditingPreset && handleInputChange('category', cat)}
+                        disabled={isEditingPreset}
                         className={`py-2 px-2 rounded-lg text-xs font-medium transition-all ${
-                          editingProduct?.isPreset
+                          isEditingPreset
                             ? formData.category === cat
                               ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
                               : 'bg-gray-100 text-gray-300 cursor-not-allowed'
@@ -449,9 +451,9 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                       min="0"
                       value={formData.cost}
                       onChange={(e) => handleInputChange('cost', parseFloat(e.target.value) || 0)}
-                      disabled={editingProduct?.isPreset}
+                      disabled={isEditingPreset}
                       className={`w-full px-4 py-2.5 rounded-lg border text-sm transition-all ${
-                        editingProduct?.isPreset
+                        isEditingPreset
                           ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed'
                           : 'border-gray-200 focus:ring-2 focus:ring-orange-400 focus:border-transparent'
                       } ${errors.cost ? 'border-red-400 bg-red-50' : ''}`}
@@ -515,7 +517,7 @@ export default function ProductManager({ isOpen, onClose }: Props) {
                   </div>
                 </div>
 
-                {!editingProduct?.isPreset && (
+                {!isEditingPreset && (
                   <div>
                     <label className="block text-xs font-medium text-gray-600 mb-2">
                       商品标签（可选，用逗号分隔）

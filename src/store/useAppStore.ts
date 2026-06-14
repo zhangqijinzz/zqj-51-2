@@ -6,6 +6,24 @@ import { scenes } from '@/data/scenes';
 
 const STORAGE_KEY = 'stall-simulator-state';
 
+const presetProductIds = new Set(defaultProducts.map((p) => p.id));
+
+export function isPresetProduct(product: Product): boolean {
+  if (product.isPreset === true) return true;
+  return presetProductIds.has(product.id);
+}
+
+export function isPresetProductId(id: string): boolean {
+  return presetProductIds.has(id);
+}
+
+function normalizeProducts(products: Product[]): Product[] {
+  return products.map((p) => ({
+    ...p,
+    isPreset: isPresetProduct(p),
+  }));
+}
+
 function loadPersistedState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -13,9 +31,10 @@ function loadPersistedState() {
     const data = JSON.parse(raw);
     const state = data.state || data;
     const scene = scenes.find((s) => s.id === state.selectedSceneId) || scenes[0];
+    const rawProducts: Product[] = state.products || defaultProducts;
     return {
       stallItems: state.stallItems || defaultStallItems,
-      products: state.products || defaultProducts,
+      products: normalizeProducts(rawProducts),
       discountRules: state.discountRules || defaultDiscountRules,
       selectedScene: scene,
       simulationHours: state.simulationHours ?? 4,
@@ -117,7 +136,7 @@ export const useAppStore = create<AppState>()((set, get) => ({
 
   removeProduct: (id: string) => {
     const product = get().products.find((p) => p.id === id);
-    if (product?.isPreset) {
+    if (product && isPresetProduct(product)) {
       return false;
     }
     set((state) => ({
