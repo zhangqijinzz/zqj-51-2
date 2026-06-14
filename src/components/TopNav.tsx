@@ -1,4 +1,4 @@
-import { Store, RefreshCw, Save, Layout, Calculator, Users, BarChart3 } from 'lucide-react';
+import { Store, RefreshCw, Save, Layout, Calculator, Users, BarChart3, Package } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import type { ActiveTab } from '@/types';
 
@@ -9,7 +9,11 @@ const tabs: { id: ActiveTab; label: string; icon: typeof Store }[] = [
   { id: 'review', label: '复盘面板', icon: BarChart3 },
 ];
 
-export default function TopNav() {
+interface Props {
+  onOpenProductManager: () => void;
+}
+
+export default function TopNav({ onOpenProductManager }: Props) {
   const { activeTab, setActiveTab, resetAll, saveToLocalStorage } = useAppStore();
 
   const handleSave = () => {
@@ -73,6 +77,13 @@ export default function TopNav() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={onOpenProductManager}
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white hover:shadow-lg hover:shadow-orange-500/30 transition-all text-sm font-medium"
+            >
+              <Package className="w-4 h-4" />
+              商品管理
+            </button>
             <button
               onClick={handleSave}
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-all border border-white/20 text-sm"

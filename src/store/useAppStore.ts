@@ -89,11 +89,43 @@ export const useAppStore = create<AppState>()((set, get) => ({
   clearStallItems: () => set({ stallItems: [], selectedItemId: null }),
 
   updateProduct: (id: string, updates: Partial<Product>) =>
-    set((state) => ({
-      products: state.products.map((p) =>
+    set((state) => {
+      const updatedProducts = state.products.map((p) =>
         p.id === id ? { ...p, ...updates } : p
-      ),
+      );
+      const updatedStallItems = state.stallItems.map((item) => {
+        if (item.productId === id && item.type === 'product') {
+          return {
+            ...item,
+            name: updates.name ?? item.name,
+            emoji: updates.emoji ?? item.emoji,
+            price: updates.price ?? item.price,
+          };
+        }
+        return item;
+      });
+      return {
+        products: updatedProducts,
+        stallItems: updatedStallItems,
+      };
+    }),
+
+  addProduct: (product: Product) =>
+    set((state) => ({
+      products: [...state.products, product],
     })),
+
+  removeProduct: (id: string) => {
+    const product = get().products.find((p) => p.id === id);
+    if (product?.isPreset) {
+      return false;
+    }
+    set((state) => ({
+      products: state.products.filter((p) => p.id !== id),
+      stallItems: state.stallItems.filter((item) => item.productId !== id),
+    }));
+    return true;
+  },
 
   addDiscountRule: (rule: DiscountRule) =>
     set((state) => ({

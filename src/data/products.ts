@@ -10,6 +10,7 @@ export const defaultProducts: Product[] = [
     price: 6,
     stock: 50,
     tags: ['热食', '高性价比', '经典'],
+    isPreset: true,
   },
   {
     id: 'p2',
@@ -20,6 +21,7 @@ export const defaultProducts: Product[] = [
     price: 10,
     stock: 40,
     tags: ['热食', '饱腹', '经典'],
+    isPreset: true,
   },
   {
     id: 'p3',
@@ -30,6 +32,7 @@ export const defaultProducts: Product[] = [
     price: 8,
     stock: 35,
     tags: ['凉品', '甜品', '夏季畅销'],
+    isPreset: true,
   },
   {
     id: 'p4',
@@ -40,6 +43,7 @@ export const defaultProducts: Product[] = [
     price: 12,
     stock: 60,
     tags: ['饮品', '甜', '年轻人喜爱'],
+    isPreset: true,
   },
   {
     id: 'p5',
@@ -50,6 +54,7 @@ export const defaultProducts: Product[] = [
     price: 10,
     stock: 50,
     tags: ['饮品', '清爽', '夏季畅销'],
+    isPreset: true,
   },
   {
     id: 'p6',
@@ -60,6 +65,7 @@ export const defaultProducts: Product[] = [
     price: 5,
     stock: 100,
     tags: ['热食', '高性价比', '经典'],
+    isPreset: true,
   },
   {
     id: 'p7',
@@ -70,6 +76,7 @@ export const defaultProducts: Product[] = [
     price: 10,
     stock: 40,
     tags: ['热食', '特色', '网红'],
+    isPreset: true,
   },
   {
     id: 'p8',
@@ -80,6 +87,7 @@ export const defaultProducts: Product[] = [
     price: 15,
     stock: 30,
     tags: ['热食', '网红', '特色'],
+    isPreset: true,
   },
   {
     id: 'p9',
@@ -90,6 +98,7 @@ export const defaultProducts: Product[] = [
     price: 15,
     stock: 30,
     tags: ['夜间', '节日', '拍照好看'],
+    isPreset: true,
   },
   {
     id: 'p10',
@@ -100,6 +109,7 @@ export const defaultProducts: Product[] = [
     price: 10,
     stock: 50,
     tags: ['可爱', '小礼品', '年轻人喜爱'],
+    isPreset: true,
   },
   {
     id: 'p11',
@@ -110,6 +120,7 @@ export const defaultProducts: Product[] = [
     price: 20,
     stock: 25,
     tags: ['文创', '手工', '女生喜爱'],
+    isPreset: true,
   },
   {
     id: 'p12',
@@ -120,6 +131,7 @@ export const defaultProducts: Product[] = [
     price: 25,
     stock: 20,
     tags: ['拍照好看', '小朋友喜爱', '网红'],
+    isPreset: true,
   },
   {
     id: 'p13',
@@ -130,6 +142,7 @@ export const defaultProducts: Product[] = [
     price: 5,
     stock: 100,
     tags: ['夜间', '节日', '高性价比'],
+    isPreset: true,
   },
   {
     id: 'p14',
@@ -140,6 +153,7 @@ export const defaultProducts: Product[] = [
     price: 35,
     stock: 15,
     tags: ['文创', '实用', '环保'],
+    isPreset: true,
   },
   {
     id: 'p15',
@@ -150,6 +164,7 @@ export const defaultProducts: Product[] = [
     price: 18,
     stock: 40,
     tags: ['实用', '高性价比', '年轻人喜爱'],
+    isPreset: true,
   },
   {
     id: 'p16',
@@ -160,6 +175,7 @@ export const defaultProducts: Product[] = [
     price: 20,
     stock: 25,
     tags: ['治愈系', '文创', '女生喜爱'],
+    isPreset: true,
   },
   {
     id: 'p17',
@@ -170,6 +186,7 @@ export const defaultProducts: Product[] = [
     price: 18,
     stock: 30,
     tags: ['手工', '文创', '实用'],
+    isPreset: true,
   },
   {
     id: 'p18',
@@ -180,6 +197,7 @@ export const defaultProducts: Product[] = [
     price: 12,
     stock: 35,
     tags: ['文创', '文艺', '小礼品'],
+    isPreset: true,
   },
   {
     id: 'p19',
@@ -190,6 +208,7 @@ export const defaultProducts: Product[] = [
     price: 8,
     stock: 40,
     tags: ['甜品', '小朋友喜爱', '拍照好看'],
+    isPreset: true,
   },
   {
     id: 'p20',
@@ -200,5 +219,6 @@ export const defaultProducts: Product[] = [
     price: 6,
     stock: 60,
     tags: ['热食', '高性价比', '经典'],
+    isPreset: true,
   },
 ];

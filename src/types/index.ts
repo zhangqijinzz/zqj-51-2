@@ -24,6 +24,7 @@ export interface Product {
   price: number;
   stock: number;
   tags: string[];
+  isPreset?: boolean;
 }
 
 export type DiscountType = 'percentage' | 'fixed' | 'bundle';
@@ -88,6 +89,8 @@ export interface AppState {
   removeStallItem: (id: string) => void;
   clearStallItems: () => void;
   updateProduct: (id: string, updates: Partial<Product>) => void;
+  addProduct: (product: Product) => void;
+  removeProduct: (id: string) => boolean;
   addDiscountRule: (rule: DiscountRule) => void;
   updateDiscountRule: (id: string, updates: Partial<DiscountRule>) => void;
   removeDiscountRule: (id: string) => void;
